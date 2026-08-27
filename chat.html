@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>{{ bot_name }} - Chatbot</title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='style.css') }}"
+    >
+
+</head>
+
+<body>
+
+<div class="chat-app">
+
+    <header class="chat-header">
+
+        <div class="bot-avatar">
+            🤖
+        </div>
+
+        <div>
+
+            <h1>
+                {{ bot_name }}
+            </h1>
+
+            <p class="status">
+                <span class="dot"></span>
+                Online - Rule-Based Chatbot
+            </p>
+
+        </div>
+
+    </header>
+
+
+    <main class="chat-window">
+
+        {% if not history %}
+
+        <div class="welcome-card">
+
+            <h2>
+                👋 Hello!
+            </h2>
+
+            <p>
+                I'm {{ bot_name }}.
+                How can I help you?
+            </p>
+
+            <p>
+                Try:
+            </p>
+
+            <ul>
+
+                <li>hello</li>
+
+                <li>my name is Mahesh</li>
+
+                <li>what is Python</li>
+
+                <li>what is AI</li>
+
+                <li>tell me a joke</li>
+
+                <li>help</li>
+
+            </ul>
+
+        </div>
+
+        {% endif %}
+
+
+        {% for turn in history %}
+
+        <div class="message user-message">
+
+            <div class="label">
+                You
+            </div>
+
+            <div class="bubble user-bubble">
+
+                {{ turn.user }}
+
+            </div>
+
+        </div>
+
+
+        <div class="message bot-message">
+
+            <div class="label">
+                {{ bot_name }}
+            </div>
+
+            <div class="bubble bot-bubble">
+
+                {{ turn.bot }}
+
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    </main>
+
+
+    <form
+        class="chat-form"
+        action="{{ url_for('send') }}"
+        method="POST"
+    >
+
+        <input
+            type="text"
+            name="message"
+            placeholder="Type your message..."
+            autocomplete="off"
+            required
+        >
+
+        <button type="submit">
+            Send
+        </button>
+
+    </form>
+
+
+    <form
+        class="reset-form"
+        action="{{ url_for('reset') }}"
+        method="POST"
+    >
+
+        <button
+            type="submit"
+            class="reset-button"
+        >
+            Clear Chat
+        </button>
+
+    </form>
+
+</div>
+
+</body>
+
+</html>
